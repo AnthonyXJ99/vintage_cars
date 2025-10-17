@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:card_models/main.dart';
+import 'package:vintaje_cars/main.dart';
 
 void main() {
   testWidgets('Card list smoke test', (WidgetTester tester) async {

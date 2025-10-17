@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:card_models/models/custom_card.dart';
+import 'package:vintaje_cars/models/custom_card.dart';
 import 'package:flutter_3d_controller/flutter_3d_controller.dart';
 
 class DetailsScreen extends StatefulWidget {

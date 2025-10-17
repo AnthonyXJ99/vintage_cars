@@ -1,10 +1,11 @@
 import 'package:card_swiper/card_swiper.dart';
 import 'package:flutter/material.dart';
-import 'package:card_models/models/custom_card.dart';
-import 'package:card_models/presentation/screens/details_screen.dart';
-import 'package:card_models/presentation/widgets/glassmorphic_card.dart';
+import 'package:vintaje_cars/models/custom_card.dart';
+import 'package:vintaje_cars/presentation/screens/details_screen.dart';
+import 'package:vintaje_cars/presentation/widgets/glassmorphic_card.dart';
 import 'package:flutter_3d_controller/flutter_3d_controller.dart';
 import 'package:animate_do/animate_do.dart';
+import 'package:animations/animations.dart';
 
 class CardSwiper extends StatelessWidget {
   const CardSwiper({super.key});
@@ -17,11 +18,7 @@ class CardSwiper extends StatelessWidget {
         description: 'A classic Italian sports car.',
         image: 'assets/1989_ferrari_f40_lm.glb',
       ),
-      CustomCard(
-        title: 'Aston Martin DB5',
-        description: 'A classic British sports car.',
-        image: 'assets/aston_martin_db5.glb',
-      ),
+
       CustomCard(
         title: 'Beetle Fusca',
         description: 'A classic German car.',
@@ -42,37 +39,38 @@ class CardSwiper extends StatelessWidget {
         description: 'A classic American muscle car.',
         image: 'assets/1970_chevrolet_camaro_pro_touring.glb',
       ),
+      CustomCard(
+        title: 'Aston Martin DB5',
+        description: 'A classic British sports car.',
+        image: 'assets/aston_martin_db5.glb',
+      ),
     ];
 
     return Swiper(
       itemBuilder: (BuildContext context, int index) {
-        return GestureDetector(
-          onTap: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => DetailsScreen(card: cards[index]),
+        return OpenContainer(
+          closedBuilder: (BuildContext _, VoidCallback openContainer) {
+            return GestureDetector(
+              onTap: openContainer,
+              child: FadeIn(
+                child: GlassmorphicCard(
+                  child: Column(
+                    children: [
+                      Expanded(child: Flutter3DViewer(src: cards[index].image)),
+                      CardInfo(card: cards[index]),
+                    ],
+                  ),
+                ),
               ),
             );
           },
-          child: FadeIn(
-            child: GlassmorphicCard(
-              child: Column(
-                children: [
-                  Expanded(
-                    child: Flutter3DViewer(
-                      src: cards[index].image,
-                    ),
-                  ),
-                  CardInfo(card: cards[index]),
-                ],
-              ),
-            ),
-          ),
+          openBuilder: (BuildContext _, VoidCallback __) {
+            return DetailsScreen(card: cards[index]);
+          },
         );
       },
       itemCount: cards.length,
-      pagination: const SwiperPagination(),
+      // pagination: const SwiperPagination(),
       control: const SwiperControl(),
     );
   }
@@ -91,13 +89,17 @@ class CardInfo extends StatelessWidget {
         children: [
           Text(
             card.title,
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(color: Colors.white),
+            style: Theme.of(
+              context,
+            ).textTheme.headlineSmall?.copyWith(color: Colors.black),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 4.0),
           Text(
             card.description,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Colors.white),
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: Colors.black),
             textAlign: TextAlign.center,
           ),
         ],

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:card_models/presentation/widgets/card_swiper.dart';
-import 'package:card_models/config/constants.dart';
-import 'package:card_models/utils/responsive.dart';
-import 'package:card_models/presentation/widgets/custom_app_bar.dart';
-import 'package:card_models/presentation/widgets/custom_bottom_navigation_bar.dart';
+import 'package:vintaje_cars/presentation/widgets/card_swiper.dart';
+import 'package:vintaje_cars/config/constants.dart';
+import 'package:vintaje_cars/utils/responsive.dart';
+import 'package:vintaje_cars/presentation/widgets/custom_app_bar.dart';
+import 'package:vintaje_cars/presentation/widgets/custom_bottom_navigation_bar.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
